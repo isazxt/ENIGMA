@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <title>réquiem</title>
+  <style>
+    body {
+      background: #000;
+      color: #e5e5e5;
+      font-family: 'Courier New', monospace;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .box {
+      width: 90%;
+      max-width: 520px;
+    }
+    input, button {
+      width: 100%;
+      background: #000;
+      color: #e5e5e5;
+      border: 1px solid #444;
+      padding: 10px;
+      margin-top: 10px;
+      font-family: inherit;
+    }
+    button { cursor: pointer; }
+    .hidden { display: none; }
+    .word { margin-bottom: 12px; }
+    .char { margin-top: 20px; white-space: pre-line; }
+  </style>
+</head>
+<body>
+  <div class="box">
+
+    <!-- LOGIN -->
+    <div id="login">
+      <p>login</p>
+      <input id="user" placeholder="usuario" />
+      <input id="pass" placeholder="senha" />
+      <button type="button" onclick="loginUser()">entrar</button>
+      <p id="loginError"></p>
+    </div>
+
+    <!-- ENIGMA -->
+    <div id="enigma" class="hidden">
+      <div id="palavra" class="word"></div>
+      
+      <input id="answer" placeholder="resposta" />
+      <button type="button" onclick="checkAnswer()">confirmar</button>
+      <p id="enigError"></p>
+    </div>
+
+    <!-- FRASE FINAL -->
+    <div id="final" class="hidden">
+      <div id="finalText" class="char"></div>
+    </div>
+
+  </div>
+
+<script>
+const dados = {
+  "X7m@Q9L#": { palavra: "o que Manda", frase: "você sempre acreditou que observar era mais seguro.\nmas algumas memórias só existem porque alguém as viu.\nvocê viu demais." },
+  "P4Z!k2R8": { palavra: "quando tudo sE", frase: "nem toda lembrança é doce.\nalgumas crescem como raízes.\ne você nunca arrancou as suas." },
+  "N$6T0eWm": { palavra: "apaga da Mente", frase: "você achou que estava investigando um culto.\nmas era a sua própria vida.\na memória não te acusa. ela te chama." },
+  "A9&Jx3Kp": { palavra: "e o mundo sOme", frase: "você escolheu acabar, mas a memória não deixou." },
+  "7Lq@F!2S": { palavra: "no peso da Razão", frase: "você se convenceu de que seguir em frente era força.\nnão era.\nera esquecimento." },
+  "M8#RZ4d!": { palavra: "e do tempo Interrompido", frase: "algumas verdades não foram perdidas.\nforam enterradas.\ne você ajudou a cavar." },
+  "QW5$X@9n": { palavra: "Afinal?", frase: "você não tem medo da morte.\ntem medo do que ela deixa para trás.\na memória ainda espera por você." }
+};
+
+let atual = null;
+
+function loginUser() {
+  const senha = document.getElementById('pass').value.trim();
+  if (dados[senha]) {
+    atual = dados[senha];
+    document.getElementById('login').classList.add('hidden');
+    document.getElementById('enigma').classList.remove('hidden');
+    document.getElementById('palavra').innerText = atual.palavra;
+  } else {
+    document.getElementById('loginError').innerText = 'acesso negado';
+  }
+}
+
+function checkAnswer() {
+  const resposta = document.getElementById('answer').value.trim().toLowerCase();
+  const respostasAceitas = [
+    'memoria', 'memória', 'memorias', 'memórias',
+    'lembrança', 'lembrancas', 'recordação', 'recordacoes', 'recordações'
+  ];
+
+  if (respostasAceitas.includes(resposta)) {
+    document.getElementById('enigma').classList.add('hidden');
+    document.getElementById('final').classList.remove('hidden');
+    document.getElementById('finalText').innerText = atual.frase;
+  } else {
+    document.getElementById('enigError').innerText = 'incorreto';
+  }
+}
+</script>
+</body>
+</html>
